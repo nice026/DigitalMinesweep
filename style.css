@@ -1,0 +1,365 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏控制区域 */
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.difficulty-selector {
+    display: flex;
+    align-items: center;
+}
+
+.difficulty-selector label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+#difficulty {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+#new-game {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#new-game:hover {
+    background-color: #2980b9;
+}
+
+.game-info {
+    display: flex;
+    gap: 20px;
+}
+
+.mine-counter, .timer {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+#mine-count, #time {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-left: 5px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* 游戏状态 */
+.game-status {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #ecf0f1;
+    color: #7f8c8d;
+}
+
+.game-status.win {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.game-status.lose {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.game-status.playing {
+    background-color: #3498db;
+    color: white;
+}
+
+/* 游戏板 */
+.game-board {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.mine-grid {
+    display: grid;
+    gap: 1px;
+    background-color: #bdc3c7;
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 格子动画效果 */
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #ecf0f1;
+    border: 1px solid #95a5a6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.cell:hover:not(.revealed):not(.flagged) {
+    background-color: #d5dbdb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cell.revealed {
+    background-color: #fff;
+    cursor: default;
+    animation: reveal 0.3s ease;
+}
+
+@keyframes reveal {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cell.mine {
+    background-color: #e74c3c;
+    color: white;
+    animation: explode 0.5s ease;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.cell.flagged {
+    background-color: #f39c12;
+    color: white;
+    animation: flag 0.3s ease;
+}
+
+@keyframes flag {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.cell.flagged::after {
+    content: "🚩";
+    font-size: 18px;
+}
+
+.cell.mine.revealed::after {
+    content: "💣";
+    font-size: 18px;
+}
+
+/* 数字颜色 */
+.cell.number-1 { color: #3498db; }
+.cell.number-2 { color: #2ecc71; }
+.cell.number-3 { color: #e74c3c; }
+.cell.number-4 { color: #9b59b6; }
+.cell.number-5 { color: #f39c12; }
+.cell.number-6 { color: #1abc9c; }
+.cell.number-7 { color: #34495e; }
+.cell.number-8 { color: #e67e22; }
+
+/* 游戏说明 */
+.game-instructions {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.game-instructions h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.game-instructions ul {
+    padding-left: 20px;
+}
+
+.game-instructions li {
+    margin-bottom: 5px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .game-info {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* 最佳成绩显示 */
+.best-score-container {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.best-score-container h3 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.best-score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 15px;
+}
+
+.best-score-item span:first-child {
+    font-weight: bold;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.best-score-item span:last-child {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* 最佳成绩通知 */
+.best-score-notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    z-index: 1000;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 游戏说明中的快捷键提示 */
+.game-instructions ul {
+    padding-left: 20px;
+}
+
+.game-instructions li {
+    margin-bottom: 5px;
+}
+
+.game-instructions .shortcuts {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ecf0f1;
+}
+
+.game-instructions .shortcuts h4 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}

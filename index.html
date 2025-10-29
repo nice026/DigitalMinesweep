@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字扫雷</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>数字扫雷</h1>
+        </header>
+        
+        <main>
+            <div class="game-controls">
+                <div class="difficulty-selector">
+                    <label for="difficulty">难度选择：</label>
+                    <select id="difficulty">
+                        <option value="easy">初级 (9×9, 10雷)</option>
+                        <option value="medium" selected>中级 (16×16, 40雷)</option>
+                        <option value="hard">高级 (16×30, 99雷)</option>
+                    </select>
+                </div>
+                <button id="new-game">新游戏</button>
+                <div class="game-info">
+                    <div class="mine-counter">
+                        <span>剩余雷数：</span>
+                        <span id="mine-count">40</span>
+                    </div>
+                    <div class="timer">
+                        <span>用时：</span>
+                        <span id="time">000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-status" id="game-status">准备开始</div>
+            
+            <div class="game-board" id="game-board">
+                <!-- 游戏区域将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="game-instructions">
+                <h3>游戏说明</h3>
+                <ul>
+                    <li>左键点击：揭开格子</li>
+                    <li>右键点击：标记/取消标记地雷</li>
+                    <li>数字表示周围8个格子中地雷的数量</li>
+                    <li>标记所有地雷并揭开所有安全格子即可获胜</li>
+                </ul>
+                
+                <div class="shortcuts">
+                    <h4>键盘快捷键</h4>
+                    <ul>
+                        <li>F2 或 N：新游戏</li>
+                        <li>1：切换到初级难度</li>
+                        <li>2：切换到中级难度</li>
+                        <li>3：切换到高级难度</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
